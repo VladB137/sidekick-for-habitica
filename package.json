@@ -64,7 +64,7 @@
     "playwright": "^1.56.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
-    "typescript-eslint": "^8.71.2",
+    "typescript-eslint": "^8.75.0",
     "uuid": "^14.0.2",
     "validator": "^13.15.35",
     "vite": "^6.0.0"
