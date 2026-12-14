@@ -50,7 +50,7 @@
     "lint": "eslint src && node tools/check-css.mjs"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.5.3",
+    "@capacitor/cli": "^8.7.1",
     "@fontsource/roboto": "^5.3.0",
     "@material-design-icons/svg": "^0.14.15",
     "doiuse": "^6.0.6",
