@@ -15,8 +15,6 @@ export const RULES = {
   // stat totals — libs/statsComputed.js
   /** Class gear counts twice: item stat + the same again as class bonus. Since v5.49.0 (commit 301e5cb). */
   classGearBonus: 1,
-  /** The Android and iOS apps still display the old 0.5 bonus (UserStatComputer.kt, checked 23 Sep 2026). */
-  androidDisplayedClassBonus: 0.5,
 
   // task values — ops/scoreTask.js
   maxTaskValue: 21.27,
