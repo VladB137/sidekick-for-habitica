@@ -215,16 +215,12 @@ function numbersCard (): HTMLElement {
     h('th', { scope: 'row' }, k.toUpperCase()),
     h('td', null, h('b', null, fmt.int(t[k]))),
     h('td', null, fmt.int(item[k] + bonus[k])), h('td', null, fmt.int(s[k])), h('td', null, fmt.int(s.buffs[k]))));
-  const androidShows = Math.round(t.str - bonus.str * (1 - RULES.androidDisplayedClassBonus));
   const table = sec('server-stats', 'bar_chart', 'Stats the server uses',
     h('div', { class: 'table-wrap' }, h('table', { class: 'table' },
       h('thead', null, h('tr', null, ['', 'Total', 'Gear', 'Points', 'Buffs'].map(x => h('th', { scope: 'col' }, x || h('span', { class: 'sr' }, 'Stat'))))),
       h('tbody', null, rows))),
     h('p', { class: 'muted' },
-      `Totals include +${fmt.int(t.levelBonus)} from your level. Gear includes the class bonus (class gear counts twice). `,
-      bonus.str + bonus.con + bonus.int + bonus.per > 0
-        ? `Your Android app counts class gear at half value, so it shows Strength ${fmt.int(androidShows)}; Habitica’s server uses ${fmt.int(t.str)}. Sidekick uses the server’s numbers.`
-        : ''));
+      `Totals include +${fmt.int(t.levelBonus)} from your level. Gear includes the class bonus (class gear counts twice).`));
 
   const rollRows: HTMLElement[] = [h('tr', null, h('td', null, 'Task (all classes)'), h('td', null, 'STR'), h('td', null, fmt.pct(critChance(t.str), 2)), h('td', null, fmt.mult(critMultiplier(t.str))))];
   for (const def of SKILLS.filter(k => k.crit && k.cls === s.cls)) {

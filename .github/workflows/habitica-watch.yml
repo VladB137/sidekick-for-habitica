@@ -113,7 +113,7 @@ jobs:
           npm run test:sprites 2>&1 | tee -a parity.log
 
       - name: Open an issue when a rule moved
-        if: steps.parity.outcome == 'failure' || steps.data.outcome == 'failure' || !contains(steps.android.outputs.line, '0.5f')
+        if: steps.parity.outcome == 'failure' || steps.data.outcome == 'failure' || !contains(steps.android.outputs.line, '= 1f')
         uses: actions/github-script@v7
         with:
           script: |
@@ -126,7 +126,7 @@ jobs:
               `Rules were last checked against **${{ steps.tags.outputs.checked }}**; newest release is **${{ steps.tags.outputs.latest }}**.`,
               `Parity: ${{ steps.parity.outcome || 'not run (no new release)' }}. Item and sprite check: ${{ steps.data.outcome || 'not run' }}.`,
               `Engine files changed: \`${{ steps.clone.outputs.changed }}\``,
-              `Android display: \`${{ steps.android.outputs.line }}\` (0.5f = still the old half bonus; anything else means the "equipment numbers" note in the app needs updating).`,
+              `Android display: \`${{ steps.android.outputs.line }}\` (1f = full class bonus, the same as the server, since Dec 2026; anything else means the Habitica Android app shows other numbers than Sidekick, worth a note on the Stats screen).`,
               '', '```', log, '```',
             ].join('\n') });
       # Only the branch: the repo doesn't let the workflow token open PRs ("GitHub Actions is not permitted to create
